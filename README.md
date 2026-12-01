@@ -6,10 +6,12 @@ A responsive React + TypeScript frontend for the Warehouse Management System ass
 
 - Frontend source: https://github.com/ThePranav7/warehouse-management-ui
 - Django API source and setup: https://github.com/ThePranav7/warehouse-management-api
-- Hosted website: not deployed
-- Hosted API: not deployed
+- Hosted UI: https://warehouse-management-ui.onrender.com
+- Hosted API base: https://warehouse-management-api-bk71.onrender.com
+- API health check: https://warehouse-management-api-bk71.onrender.com/health/
+- Browser login URL: https://warehouse-management-ui.onrender.com
 
-The source is published in the repositories above. Live hosting needs a website host, an API host, and a persistent database. See Deployment configuration below.
+The UI and API are deployed on Render and the API health endpoint returns {"status": "ok"}. The hosted UI uses the API above.
 
 ## Runtime
 
@@ -68,7 +70,9 @@ Verified on December 1, 2026: the production build succeeded, all 3 Playwright t
 
 For a hosted frontend, set VITE_API_BASE_URL to the hosted API origin. For the API, configure CORS_ALLOWED_ORIGINS to the hosted UI origin, DJANGO_ALLOWED_HOSTS to the API host, DJANGO_DEBUG=false, DJANGO_SECRET_KEY as a private random value, and DATABASE_URL to a persistent relational database. Do not use an ephemeral SQLite file for hosted data.
 
-The API repository contains a Render Blueprint (`render.yaml`) that sets up this UI, the Django API, a database, and private generated demo credentials. It is not deployed yet. Free Render Postgres expires 30 days after creation; a longer-lived deployment needs a persistent database plan. Keep all secret values in the hosting provider's private settings; never commit a .env file or real passwords.
+The API repository contains the Render Blueprint configuration used to deploy this UI, the Django API, a database, and private generated demo credentials. The live services are linked above. Free Render Postgres expires 30 days after creation, so this deployment is suitable for a 30-day evaluation window; a longer-lived deployment needs a persistent database plan. Free web services may sleep when idle and take time to wake. Keep all secret values in the hosting provider's private settings; never commit a .env file or real passwords.
+
+Deployed revisions: UI 8944c8cf9d5e69518bee7f83c5b1ac4ce1dd7c03; API 48c9891730e170f3e087de99e41db40350cffc8f.
 
 ## Project notes
 
