@@ -68,7 +68,7 @@ Verified on December 1, 2026: the production build succeeded, all 3 Playwright t
 
 For a hosted frontend, set VITE_API_BASE_URL to the hosted API origin. For the API, configure CORS_ALLOWED_ORIGINS to the hosted UI origin, DJANGO_ALLOWED_HOSTS to the API host, DJANGO_DEBUG=false, DJANGO_SECRET_KEY as a private random value, and DATABASE_URL to a persistent relational database. Do not use an ephemeral SQLite file for hosted data.
 
-No hosted service is configured from this workspace yet. Keep all secret values in the hosting provider's private settings; never commit a .env file or real passwords.
+The API repository contains a Render Blueprint (`render.yaml`) that sets up this UI, the Django API, a database, and private generated demo credentials. It is not deployed yet. Free Render Postgres expires 30 days after creation; a longer-lived deployment needs a persistent database plan. Keep all secret values in the hosting provider's private settings; never commit a .env file or real passwords.
 
 ## Project notes
 
